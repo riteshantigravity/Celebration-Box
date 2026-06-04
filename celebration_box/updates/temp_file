@@ -1,0 +1,17 @@
+1- when logging as an admin birthday surprise, anniversary special , all hampers
+showing up all at once. Instead it should show dropdown or some kind of thing to
+handle UI in efficient way. The admin should have access for all insertion, updation or deletion in every ascept of the app.
+
+I analyzed the project and the note in updates/temp_file (line 1). The best related update is:
+Admin Catalog Control Update
+Make the admin dashboard’s product/category area more organized and fully CRUD-capable. Right now, the admin can create/edit/delete products, but categories are only loaded for selection. The backend already supports category create/update/delete in backend/app/routes/admin.py (line 223), and the frontend API exposes those methods in frontend/src/utils/api.js (line 116), but AdminDashboard.jsx (line 132) does not provide a real category management UI.
+Suggested scope:
+Add a dedicated Categories & Occasions admin tab or expandable section.
+Show products grouped by category using an accordion/dropdown, so “Birthday Surprise”, “Anniversary Special”, and “All Hampers” do not flood the screen at once.
+Add filters/search in Products: category dropdown, product type, stock status, price range.
+Add category CRUD UI: insert, update, delete category name, description, image.
+Fix image upload mismatch: backend returns url in admin.py (line 30), but frontend reads res.data.image_url in AdminDashboard.jsx (line 195).
+Fix npm dev script: frontend/package.json (line 7) uses uvicorn main:app, but the backend app path is app.main:app.
+Priority order: first fix the upload/script bugs, then implement the admin category dropdown/grouped product management. That update directly matches the requested admin usability issue and gives admins complete insertion, update, and deletion control.
+
+api key - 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
